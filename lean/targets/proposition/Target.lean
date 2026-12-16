@@ -1,0 +1,8 @@
+import Mathlib
+
+def wishpool_target_prop : Prop :=
+  ∀ k : ℕ, 3 ≤ k →
+    ∃ c : ℝ, 0 < c ∧
+      ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+        c * (n : ℝ) ^ (1 + 1 / (k : ℝ)) ≤
+          (SimpleGraph.extremalNumber n (SimpleGraph.cycleGraph (2 * k)) : ℝ)
